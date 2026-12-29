@@ -1,0 +1,4 @@
+,Countries,Inside the PI,Coverage
+All test countries,43,40,0.9302325581395349
+AM plausible,35,34,0.9714285714285714
+AM flagged,8,6,0.75

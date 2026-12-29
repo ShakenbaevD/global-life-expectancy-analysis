@@ -1,0 +1,17 @@
+Variable,Step,Reason,r with Y,VIF (full model)
+infant deaths,Duplicate pair,r = 1.00 with under-five deaths,-0.23996445472614913,247.7292124503377
+thinness 1-19 years,Duplicate pair,r = 0.95 with thinness 5-9 years,-0.4399669549750904,15.428405193878731
+Schooling,Duplicate pair,r = 0.92 with HDI,0.8024193499911687,7.73265127994906
+Diphtheria,Backward elimination,p = 0.86,0.37611691062632663,4.410866177866506
+Polio,Backward elimination,p = 0.94,0.39180662584694537,4.38269321914404
+percentage expenditure,Backward elimination,p = 0.83,0.39497597972421716,1.4875159735623829
+Alcohol,Backward elimination,p = 0.79,0.5516705700485466,1.9367572495295533
+thinness 5-9 years,Backward elimination,p = 0.66,-0.4729359972028151,16.808277447672307
+Measles,Backward elimination,p = 0.27,-0.07000590319540913,3.937437444612199
+under-five deaths,Backward elimination,p = 0.27,-0.2680841276751325,223.9009748195949
+BMI,Backward elimination,p = 0.23,0.5036879091658326,2.0980426997250894
+Adult Mortality,Kept,significant after selection,-0.792685527780765,3.0019518172842687
+Total expenditure,Kept,significant after selection,0.2821698221453047,1.2556376051343214
+log HIV/AIDS,Kept,significant after selection,-0.7566959783672517,3.0999050983142076
+HDI,Kept,significant after selection,0.9002671707358598,12.943360816557798
+Developed,Kept,significant after selection,0.5610237348575378,1.8444919291488846
