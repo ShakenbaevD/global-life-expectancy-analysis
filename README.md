@@ -1,14 +1,23 @@
 # Life expectancy across 171 countries
 
+**Zeinep Egemkul · Azamat Zhumanov · Diyar Shakenbayev**  
+STAT3005 · Regression Analysis · Narxoz University
+
 **How accurate is a country-level regression when the source data contain suspicious values?** In our 2014 sample, the six-predictor model had a test error of **2.90 years** overall. The error more than doubled for countries with unusually low recorded adult mortality, from **2.23 to 4.83 years** in root mean squared error (RMSE).
 
 [Research paper](reports/research-paper.pdf) · [Analysis notebook](code/analysis.ipynb) · [Offline country map](reports/Life-Expectancy-Map.html) · [Reproduction guide](REPRODUCING.md)
 
 Download the HTML file and open it in a browser. **Life expectancy** shows all 171 countries. **Test errors** shows only the 43 countries held out for evaluation. Select a country to see its reported value, model estimate and data-quality flag.
 
-## My contribution · Diyar Shakenbayev
+## Team contributions
 
-I examined residuals and influential observations, flagged 27 unusually low adult mortality values and tested a model that retained those countries with a separate indicator. I checked its accuracy and prediction intervals on held-out countries, then refitted it without the Human Development Index (HDI) to assess how much the results depended on a predictor that overlaps with the outcome. I wrote sections 4.3, 4.6 and 4.7 of the paper.
+| Author | Contribution | Paper sections |
+|---|---|---|
+| **Zeinep Egemkul** | Cleaned the data, identified which variables to retain to keep 171 countries in the sample, wrote the data dictionary, calculated descriptive statistics and fitted the baseline model. | 1, 2, 4.1 |
+| **Azamat Zhumanov** | Checked for multicollinearity, selected predictors, tested the development indicator and interaction term, and tuned Ridge, Lasso and Elastic Net. | 3, 4.2, 4.4, 4.5 |
+| **Diyar Shakenbayev** | Examined residuals and influential observations, flagged 27 unusually low adult mortality values, evaluated test predictions and prediction intervals, and refitted the model without the Human Development Index (HDI). | 4.3, 4.6, 4.7 |
+
+All three authors ran the notebook from scratch, reviewed the code and paper, and agreed on the final model, interpretation and limitations in sections 5 and 6. See Appendix C of the [research paper](reports/research-paper.pdf) for individual contributions and Appendix D for the AI-use statement.
 
 ## Choosing a model
 
@@ -50,17 +59,9 @@ Removing HDI increased test RMSE from **2.90 to 3.93 years**. Using schooling in
 
 This study compares countries in one year. The estimates describe associations. They cannot establish causal effects or predict how life expectancy will change over time. Some reported outcomes also appear implausible, so the map displays the study data as recorded.
 
-## Team and sources
+## Sources and supporting materials
 
-STAT3005 · Regression Analysis · Narxoz University
-
-| Author | Responsibilities from Appendix C |
-|---|---|
-| Zeinep Egemkul | Data preparation, data dictionary, descriptive statistics and baseline regression |
-| Azamat Zhumanov | Variable selection, multicollinearity, interaction tests and tuning of penalized models |
-| Diyar Shakenbayev | Diagnostics, influential observations, mortality flag, validation, prediction intervals and HDI sensitivity |
-
-All three authors reviewed the code and paper and agreed on the final interpretation. The original paper includes the authors’ AI-use statement in Appendix D. The interactive map is a companion to the paper.
+The interactive map is a companion to the paper.
 
 - [Life Expectancy (WHO) on Kaggle](https://www.kaggle.com/datasets/kumarajarshi/life-expectancy-who) · 2,938 country-year records, filtered to 2014 and 171 complete observations.
 - [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) · public-domain 1:110m country polygons and small-country points. The map uses simplified projected paths and approximate markers for small states.
